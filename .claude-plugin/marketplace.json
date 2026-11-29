@@ -1,15 +1,14 @@
 {
-  "name": "mattpocock",
+  "name": "ddf",
   "owner": {
-    "name": "Matt Pocock",
-    "url": "https://www.aihero.dev"
+    "name": "DDF"
   },
-  "description": "Matt Pocock's skills for real engineering, as an installable Claude Code plugin.",
+  "description": "DDF skills: graph-first engineering skills (team-brain / Gortex) forked from mattpocock/skills.",
   "plugins": [
     {
-      "name": "mattpocock-skills",
+      "name": "ddf-skills",
       "source": "./",
-      "description": "Matt Pocock's agent skills for real engineering (grilling, spec/ticket flows, TDD, code review, domain modelling and more).",
+      "description": "Graph-first engineering skills: team-brain knowledge graph, Jira-ID ticket flow, three-axis review.",
       "category": "engineering",
       "keywords": [
         "engineering",

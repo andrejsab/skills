@@ -168,3 +168,14 @@ Execution-based evidence is A-tier. Test results, console output. Show the exact
 Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
 
 The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+
+<!-- DDF:BEGIN blast-from-graph — re-apply after upstream sync -->
+Fill **Blast Radius** from team-brain, not from imagination (graph-lookup
+skill): run `explain_change_impact` / `blast_radius` on the changed public
+symbols and `contracts` on anything crossing a repo boundary; summarise as
+"<n> dependents across <m> repos, incl. <notable consumer>" with the scope the
+query ran in (main workspace vs feature workspace `DDF-1234`). If CI already
+posted graph evidence on the MR, cite that note instead of re-querying.
+Ticket reference: the branch name is the Jira ID — put it in the PR/MR title
+or description so the linkage is mechanical.
+<!-- DDF:END -->

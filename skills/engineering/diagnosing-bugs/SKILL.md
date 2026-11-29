@@ -87,6 +87,17 @@ Do not proceed until you have reproduced **and** minimised.
 
 ## Phase 3: Hypothesise
 
+<!-- DDF:BEGIN graph-bounded — re-apply after upstream sync -->
+**Bound the search space with team-brain before hypothesising.** From the seam
+where the loop goes red, pull `get_callers` / `get_callees` (the suspect path),
+`explain_change_impact` on the failing symbol, and `contracts` when the path
+crosses a repo boundary. Hypotheses should live **inside** the graph-surfaced
+neighbourhood; one that lives outside it must say why the graph doesn't cover
+it (dynamic dispatch, runtime config, unindexed repo). Cross-repo bugs are
+invisible to same-repo reasoning — if the symptom can originate in a consumer
+or provider repo, check that edge in the graph before theorising.
+<!-- DDF:END -->
+
 Generate **3–5 ranked hypotheses** before testing any of them. Single-hypothesis generation anchors on the first plausible idea.
 
 Each hypothesis must be **falsifiable**: state the prediction it makes.

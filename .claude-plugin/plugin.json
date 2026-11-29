@@ -1,13 +1,11 @@
 {
-  "name": "mattpocock-skills",
+  "name": "ddf-skills",
   "version": "1.3.2",
-  "description": "Matt Pocock's agent skills for real engineering: grilling, spec/ticket flows, TDD, code review, domain modelling and more. Plug-and-play, not vibe coding.",
+  "description": "Supervised AI Development (DDF) fork of Matt Pocock's engineering skills: graph-first via the team-brain code knowledge graph (Gortex MCP), Jira-ID ticket flow, three-axis code review with blast-radius impact.",
   "author": {
-    "name": "Matt Pocock",
-    "url": "https://www.aihero.dev"
+    "name": "DDF"
   },
-  "homepage": "https://www.aihero.dev/s/skills-newsletter",
-  "repository": "https://github.com/mattpocock/skills",
+  "repository": "https://github.com/andrejsab/skills",
   "license": "MIT",
   "keywords": [
     "engineering",
@@ -15,36 +13,21 @@
     "tdd",
     "code-review",
     "grilling",
-    "domain-modeling",
-    "productivity"
+    "knowledge-graph",
+    "gortex"
   ],
   "skills": [
-    "./skills/engineering/ask-matt",
+    "./skills/engineering/code-review",
+    "./skills/engineering/codebase-design",
     "./skills/engineering/diagnosing-bugs",
-    "./skills/engineering/grill-with-docs",
-    "./skills/engineering/triage",
+    "./skills/engineering/domain-modeling",
+    "./skills/engineering/graph-lookup",
+    "./skills/engineering/implement",
     "./skills/engineering/improve-codebase-architecture",
-    "./skills/engineering/setup-matt-pocock-skills",
+    "./skills/engineering/pr",
     "./skills/engineering/tdd",
     "./skills/engineering/to-spec",
     "./skills/engineering/to-tickets",
-    "./skills/engineering/wayfinder",
-    "./skills/engineering/implement",
-    "./skills/engineering/implement-spec",
-    "./skills/engineering/prototype",
-    "./skills/engineering/research",
-    "./skills/engineering/domain-modeling",
-    "./skills/engineering/codebase-design",
-    "./skills/engineering/code-review",
-    "./skills/engineering/pr",
-    "./skills/engineering/retro",
-    "./skills/engineering/wizard",
-    "./skills/productivity/grill-me",
-    "./skills/productivity/grilling",
-    "./skills/productivity/handoff",
-    "./skills/productivity/teach",
-    "./skills/productivity/to-questionnaire",
-    "./skills/productivity/wait-what",
-    "./skills/productivity/writing-for-agents"
+    "./skills/productivity/grilling"
   ]
 }

@@ -1,3 +1,10 @@
+> **⚠️ DDF FORK.** This is the enterprise fork of mattpocock/skills for the
+> Supervised AI Development Framework. It assumes the **team-brain** code
+> knowledge graph (Gortex MCP) and the **Atlassian MCP**, keeps only the skills
+> the DDF workflow uses, and adds graph-first behaviour + the Jira-ID ticket
+> flow. See [DDF-PATCHES.md](DDF-PATCHES.md) for the patch inventory and the
+> quarterly upstream-sync procedure. Install from **this** repo, not upstream.
+
 <p>
   <a href="https://www.aihero.dev/s/skills-newsletter">
     <picture>

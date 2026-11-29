@@ -24,6 +24,16 @@ This command is _informed_ by the project's domain model and built on a shared d
 
 Read the project's domain glossary (`GLOSSARY.md`) and any ADRs in the area you're touching first.
 
+<!-- DDF:BEGIN graph-coupling — re-apply after upstream sync -->
+**Pull coupling evidence from team-brain before scanning** (graph-lookup
+skill): fan-in/fan-out per module (`analyze kind=impact`, centrality),
+community structure (`analyze kind=clusters`), co-change coupling from git
+history, and cross-repo edges (`analyze kind=cross_repo`, `contracts`) — a
+module that looks shallow locally may be a load-bearing cross-repo seam. Feed
+this evidence into the exploration sub-agent's brief; candidate cards must
+cite the graph numbers behind "this is coupled to that", not vibes.
+<!-- DDF:END -->
+
 Then spawn a sub-agent with a fresh context window to walk the codebase. Don't follow rigid heuristics; explore organically and note where you experience friction:
 
 - Where does understanding one concept require bouncing between many small modules?

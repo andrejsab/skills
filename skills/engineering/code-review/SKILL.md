@@ -8,9 +8,21 @@ Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
 
+<!-- DDF:BEGIN impact-axis — re-apply after upstream sync -->
+- **Impact** (DDF third axis): does the change respect its **blast radius**?
+  This axis queries **team-brain** (graph-lookup skill) and is described in
+  step 4b. A change can pass Standards and Spec yet silently break a consumer
+  in another repo — only the graph sees that.
+<!-- DDF:END -->
+
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+<!-- DDF:BEGIN spec-source — re-apply after upstream sync -->
+The originating spec is the **ticket file in the MR**: `tickets/<JIRA-ID>-*.md`
+on the branch (branch name = Jira ID). Jira (via the Atlassian MCP) is the
+status truth; the file is the content truth. If the branch carries no ticket
+file, say so — "no ticket" is itself a process finding worth reporting.
+<!-- DDF:END -->
 
 ## Process
 
@@ -73,9 +85,39 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
+<!-- DDF:BEGIN impact-subagent — re-apply after upstream sync -->
+### 4b. Impact sub-agent (team-brain)
+
+Spawn alongside the other two. Its prompt:
+
+- The diff command and commit list.
+- The instruction: extract the **changed and removed public symbols** from the
+  diff (renames count as remove+add), then query team-brain for each:
+  `get_callers` / `find_usages` (workspace-wide, cross-repo),
+  `explain_change_impact`, and `contracts` for anything crossing a repo
+  boundary. If the branch name is a Jira ID, query the matching **feature
+  workspace** if one exists (sees sibling repos' branch states); otherwise the
+  main workspace — and label which one the evidence came from.
+- The brief: "Report: (a) consumers (any repo) the diff touches but the diff
+  does not update; (b) contracts whose provider side changed with no matching
+  consumer change; (c) covering tests the graph finds that the diff didn't run
+  or extend. Cite tool + scope per finding. Graph absence = unknown, not
+  absent. Under 400 words."
+
+The Impact axis is advisory until the team's measurement says otherwise; report
+it even when clean ("Impact: clean — 12 callers checked, all in diff" beats
+silence).
+<!-- DDF:END -->
+
 ### 5. Aggregate
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+
+<!-- DDF:BEGIN aggregate-impact — re-apply after upstream sync -->
+Add the Impact report under a third `## Impact` heading, same rule: no merging,
+no cross-axis reranking. Include the evidence label (workspace + freshness) the
+sub-agent reported.
+<!-- DDF:END -->
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 

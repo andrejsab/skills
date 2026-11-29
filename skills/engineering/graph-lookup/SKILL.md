@@ -51,14 +51,46 @@ match rather than forcing a mapped tool or falling back to grep.
 | Give me a working set for task T | `smart_context` / `context_closure` (token-budgeted) |
 | Is the graph healthy / fresh? | `graph_stats`, health resource |
 
-## Scoping
+## Scoping & branch state
 
-- Queries default to the whole workspace (all repos) for reach questions —
-  cross-repo callers surface automatically.
-- Scope down with `repo:` / `project:` params when you want one repo's view.
-- A branch under review may have a **feature workspace** (slug = Jira ID, e.g.
-  `DDF-1234`): pass it as the workspace scope to see sibling repos' branch
-  states instead of main.
+The central graph indexes **main** (the canonical clones). Your local feature
+branch — and anything you haven't pushed — is **not in the graph**. Every
+graph answer is therefore relative to some branch state, and you must know
+which one you're querying:
+
+1. **Feature workspace exists** (slug = Jira ID, e.g. `DDF-1234`): a set of
+   worktree instances — one per involved repo, each checked out on its
+   `DDF-1234` branch — tracked into their own workspace. Scope every query for
+   this feature to it (`workspace: DDF-1234`): blast radius and contracts then
+   match the **siblings' new implementations**, not stale main. This is what
+   makes cross-repo review meaningful before anything is merged.
+2. **No feature workspace**: you get main-relative answers. That is still
+   useful — but label it. "3 consumers on main; sibling branch state not
+   indexed" is honest; a bare "3 consumers" during a cross-repo feature is
+   misleading.
+
+**Detecting a workspace:** the branch name is the Jira ID — try the scope, or
+list workspaces (`workspace list` / the health+stats surfaces). Unknown scope
+→ fall back to main and say so.
+
+**Who creates it:** normally the CI feature-workspace job on first push of a
+`DDF-*` branch (M3). Until CI provisioning exists, it is created on the
+contextbox by an operator: `git worktree add` per involved repo on the ticket
+branch + `gortex track <path> --as-worktree` into workspace `<JIRA-ID>`
+(exact flags: `docs/multi-repo.md` in the Gortex repo). Teardown after merge.
+
+**Uncommitted local work** never reaches the graph — CI covers candidate
+states via **overlays** (shadow graphs of MR files, commit-accurate). From
+your editor, don't try to fake it: query main/feature-workspace and treat your
+own diff as the delta on top.
+
+Other scoping knobs:
+
+- Reach questions default to the whole workspace — cross-repo callers surface
+  automatically.
+- Scope down with `repo:` / `project:` params for a one-repo view.
+- `ref:` query tags exist (per-reference-tag indexing) — experimental; don't
+  build workflow assumptions on it yet.
 
 ## Honesty contract
 

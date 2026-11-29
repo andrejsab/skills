@@ -31,6 +31,13 @@ from the server's tool list; the map below names the canonical ones.
 
 ## Question → tool map
 
+**A starter routing table, not an exhaustive list.** The server publishes its
+live tool surface at runtime (the compact preset is ~21 tools; the full surface
+is far larger — `analyze` alone dispatches ~59 kinds: dead code, cycles, SAST,
+race writes, health score, clusters, routes, env-var users, SQL call sites, and
+more). When a question doesn't fit the map, browse the tool list for a better
+match rather than forcing a mapped tool or falling back to grep.
+
 | Question | Tool (via team-brain) |
 |---|---|
 | Where is X defined? | `search_symbols` / `find_declaration` |
